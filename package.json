@@ -1,0 +1,29 @@
+{
+  "name": "mehfooz",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/77WOLF-NIGHT/mehfoooz.git"
+  },
+  "keywords": [],
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/77WOLF-NIGHT/mehfoooz/issues"
+  },
+  "homepage": "https://github.com/77WOLF-NIGHT/mehfoooz#readme",
+  "dependencies": {
+    "@supabase/supabase-js": "^2.119.2"
+  },
+  "devDependencies": {
+    "supabase": "^3.4.0",
+    "vite": "^8.4.0"
+  }
+}
