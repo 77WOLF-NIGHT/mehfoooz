@@ -2,785 +2,180 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>Mehfooz | Community Safety</title>
-<style>
-:root{
---navy:#10243a;--green:#087f5b;--mint:#e9f7f1;
---ink:#172536;--muted:#667789;--line:#e1e8ee;
---paper:#f5f8fa;--white:#fff;--red:#b42318;
---amber:#fff3d6;--shadow:0 10px 30px #10243a12
-}
-*{box-sizing:border-box}
-body{margin:0;background:var(--paper);font-family:Arial,sans-serif;color:var(--ink)}
-button,input,select,textarea{font:inherit}
-button{cursor:pointer}
-.topbar{background:var(--navy);color:white;padding:16px max(20px,calc((100% - 1150px)/2));display:flex;justify-content:space-between;align-items:center;gap:15px}
-.brand{display:flex;align-items:center;gap:12px;font-weight:bold;font-size:21px}
-.brand-mark{background:#b9f2d5;color:#075b43;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:23px}
-.brand small{display:block;font-size:11px;color:#c7d5e2;font-weight:normal;margin-top:3px}
-.demo-tag{font-size:11px;background:#28425b;border:1px solid #476078;border-radius:30px;padding:8px 12px}
-.hero{background:linear-gradient(120deg,#10243a,#174d50);color:white;padding:45px 20px 60px}
-.hero-inner{max-width:1150px;margin:auto;display:grid;grid-template-columns:1.3fr .7fr;gap:30px;align-items:center}
-.eyebrow{color:#a9efd0;font-size:12px;font-weight:bold;letter-spacing:2px;text-transform:uppercase}
-.hero h1{font-size:clamp(30px,4vw,48px);line-height:1.1;margin:14px 0}
-.hero p{color:#d5e4e8;line-height:1.7;max-width:650px}
-.hero-card{background:#ffffff12;border:1px solid #ffffff30;padding:22px;border-radius:18px}
-.hero-card strong{font-size:18px}
-.container{max-width:1150px;margin:-25px auto 40px;padding:0 20px;position:relative}
-.notice{background:var(--amber);border:1px solid #f1d999;color:#73520b;padding:13px 16px;border-radius:12px;font-size:13px;line-height:1.6;margin-bottom:20px}
-.tabs{display:flex;gap:8px;background:#e9eef2;padding:6px;border-radius:12px;width:max-content;max-width:100%;margin-bottom:20px}
-.tab{border:0;background:transparent;padding:12px 18px;border-radius:9px;color:#536475;font-weight:bold}
-.tab.active{background:white;color:var(--navy);box-shadow:0 2px 8px #10243a12}
-.layout{display:grid;grid-template-columns:1.15fr .85fr;gap:20px;align-items:start}
-.panel{background:white;border:1px solid var(--line);border-radius:17px;padding:24px;box-shadow:var(--shadow)}
-.panel h2{margin:0 0 7px;font-size:21px}
-.sub{color:var(--muted);font-size:13px;line-height:1.5;margin:0 0 20px}
-.field{margin-bottom:16px}
-.field label{display:block;font-size:13px;font-weight:bold;margin-bottom:7px}
-.field label span{color:var(--muted);font-weight:normal}
-input,select,textarea{width:100%;padding:12px;border:1px solid #d6e0e7;border-radius:9px;background:white;color:var(--ink);outline:none}
-input:focus,select:focus,textarea:focus{border-color:#15966d;box-shadow:0 0 0 3px #15966d18}
-textarea{min-height:110px;resize:vertical}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:13px}
-.inline{display:flex;gap:9px}
-.inline input{flex:1}
-.primary,.secondary,.danger{border:0;border-radius:9px;padding:12px 15px;font-weight:bold}
-.primary{background:var(--green);color:white;width:100%;padding:14px}
-.primary:hover{background:#06694b}
-.secondary{background:var(--mint);color:#086346}
-.danger{background:#fff0ef;color:var(--red)}
-.help{font-size:12px;color:var(--muted);line-height:1.5;margin-top:6px}
-.upload{border:1px dashed #b8c8d3;border-radius:11px;padding:13px;background:#fbfdfe}
-.upload input{border:0;padding:5px 0}
-.preview{display:none;max-width:100%;max-height:190px;border-radius:10px;margin-top:10px}
-.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:18px}
-.stat{background:#fff;border:1px solid var(--line);border-radius:13px;padding:16px}
-.stat b{display:block;font-size:27px;color:var(--navy);margin-bottom:4px}
-.stat span{font-size:12px;color:var(--muted)}
-.stat.urgent{background:#fff5f4}
-.stat.urgent b{color:var(--red)}
-.safety-box{background:#f2f8f5;border-radius:12px;padding:15px;margin-top:13px}
-.safety-box h3{font-size:14px;margin:0 0 8px}
-.safety-box ul{padding-left:19px;margin:0;color:#4b5e69;font-size:13px;line-height:1.8}
-.dashboard-stats{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:15px 0 22px}
-.dash-stat{background:#f7f9fb;border:1px solid var(--line);border-radius:12px;padding:14px}
-.dash-stat b{font-size:25px;display:block;color:var(--navy)}
-.dash-stat span{font-size:11px;color:var(--muted)}
-.filters{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:18px}
-.filters label{font-size:12px;font-weight:bold;display:block;margin-bottom:6px}
-.report-list{display:grid;gap:12px}
-.report{border:1px solid var(--line);border-radius:13px;padding:16px}
-.report-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
-.report h3{margin:0 0 6px;font-size:16px}
-.report p{margin:7px 0;color:#5c6c7b;font-size:13px;line-height:1.5;overflow-wrap:anywhere}
-.report img{max-width:100%;max-height:190px;border-radius:9px;margin-top:8px}
-.badge{display:inline-block;border-radius:30px;padding:6px 10px;font-size:11px;font-weight:bold;white-space:nowrap;background:#edf2f6;color:#425466}
-.badge.New{background:#e8f2ff;color:#2055a5}
-.badge.Reviewing{background:#fff1d8;color:#8b5a00}
-.badge.Resolved{background:#def7e9;color:#11643d}
-.badge.Urgent,.badge.Immediate{background:#fff0ef;color:#b42318}
-.report-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:12px}
-.report-actions select{width:auto;padding:8px;font-size:12px}
-.empty{text-align:center;color:var(--muted);padding:35px 12px;border:1px dashed #d3dde4;border-radius:12px}
-.id-result{background:#e9f7f1;border:1px solid #c8ebd9;border-radius:12px;padding:14px;margin-bottom:16px}
-.id-result b{display:block;color:#075b43;margin-bottom:5px}
-.id-result code{font-size:16px;font-weight:bold}
-.hidden{display:none!important}
-.footer{text-align:center;padding:25px;color:#718191;font-size:12px}
-.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#10243a;color:white;padding:13px 18px;border-radius:10px;z-index:10;display:none;max-width:90%;font-size:13px}
-@media(max-width:850px){
-.hero-inner,.layout{grid-template-columns:1fr}
-.hero-card{display:none}
-.dashboard-stats{grid-template-columns:repeat(3,1fr)}
-.filters{grid-template-columns:repeat(2,1fr)}
-}
-@media(max-width:500px){
-.row,.filters{grid-template-columns:1fr}
-.dashboard-stats{grid-template-columns:repeat(2,1fr)}
-.tabs{width:100%}
-.tab{flex:1;padding:10px 6px;font-size:12px}
-.topbar{padding:13px}
-.demo-tag{font-size:9px}
-.panel{padding:17px}
-.report-head{flex-direction:column}
-}
-.report.urgent{border-left:4px solid var(--red)}
-.alert{background:#fff0ef;border:1px solid #f3c1bc;color:var(--red);padding:12px 14px;border-radius:10px;font-size:13px;line-height:1.6;margin-bottom:16px;font-weight:bold}
-.auth{max-width:380px;margin:10px auto}
-.check{display:flex;gap:8px;align-items:center;font-size:13px;margin-bottom:16px}
-.check input{width:auto}
-.userbar{font-size:12px;color:var(--muted);align-self:center}
-</style>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.supabase.co; connect-src 'self' https://*.supabase.co ws://localhost:* http://localhost:*; base-uri 'self'; form-action 'self'">
+<title>Mehfooz — Your Safety. Your Voice.</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23087f5b'/%3E%3Cpath d='M50 18 22 30v20c0 18 12 28 28 34 16-6 28-16 28-34V30z' fill='white'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/src/css/main.css">
 </head>
 <body>
 
 <header class="topbar">
- <div class="brand">
-  <div class="brand-mark">✚</div>
-  <div>Mehfooz<small>Community Safety Demo</small></div>
- </div>
- <div class="demo-tag">PROTOTYPE · NOT CONNECTED TO POLICE</div>
+  <a class="brand" href="#home" data-nav="home">
+    <span class="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 100 100" width="26" height="26"><path d="M50 12 18 26v24c0 20 14 32 32 38 18-6 32-18 32-38V26z" fill="#fff"/><path d="m36 50 10 10 20-22" stroke="#087f5b" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </span>
+    <span>Mehfooz<small>Your Safety. Your Voice.</small></span>
+  </a>
+  <nav class="nav" aria-label="Main">
+    <a href="#home" data-nav="home">Home</a>
+    <a href="#report" data-nav="report">Report</a>
+    <a href="#track" data-nav="track">Track</a>
+    <a href="#admin" data-nav="admin" class="nav-admin">Staff 🔒</a>
+  </nav>
 </header>
 
-<section class="hero">
- <div class="hero-inner">
-  <div>
-   <div class="eyebrow">Safer communities start with care</div>
-   <h1>Report concerns. Help your community stay safe.</h1>
-   <p>A simple demonstration of how people could submit incident reports with useful details for an authorized review team.</p>
+<main>
+<!-- HOME -->
+<section id="view-home" class="view">
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow">AI-assisted incident reporting</div>
+        <h1>Speak up safely.<br>We route it to the right people.</h1>
+        <p>Mehfooz lets you report campus, community and cyber incidents in one place — in English, اردو or Roman Urdu. Google Gemini helps organise your report so a human reviewer can act faster.</p>
+        <div class="cta">
+          <a class="btn btn-green" href="#report">Report an incident</a>
+          <a class="btn btn-ghost" href="#track">Track a report</a>
+        </div>
+      </div>
+      <div class="hero-card">
+        <h3>⚠ In immediate danger?</h3>
+        <p>Mehfooz is <b>not</b> an emergency service. Call <b>Police 15</b> or <b>Rescue 1122</b> right now.</p>
+      </div>
+    </div>
   </div>
-  <div class="hero-card">
-   <div style="font-size:35px;margin-bottom:10px">🛡️</div>
-   <strong>Your safety comes first</strong>
-   <p>Never approach suspects or put yourself at risk to collect evidence. In an immediate emergency, contact local emergency services directly.</p>
+
+  <div class="wrap">
+    <h2 class="sec">How it works</h2>
+    <div class="grid3">
+      <div class="card"><div class="num">1</div><h3>Report</h3><p>Describe what happened. Report anonymously if you prefer. Add a photo or location if it is safe to do so.</p></div>
+      <div class="card"><div class="num">2</div><h3>Gemini analyses</h3><p>AI classifies the report, extracts key facts, suggests urgency and the best reviewing department.</p></div>
+      <div class="card"><div class="num">3</div><h3>Human review</h3><p>An authorised reviewer verifies everything and decides. You track progress with a private reference.</p></div>
+    </div>
+
+    <h2 class="sec">What you can report</h2>
+    <div class="grid3">
+      <a class="card link" href="#report" data-cat="campus"><div class="ico">🎓</div><h3>Campus safety</h3><p>Ragging, harassment, bullying, theft, fighting, threats, property damage.</p></a>
+      <a class="card link" href="#report" data-cat="community"><div class="ico">🏘️</div><h3>Community safety</h3><p>Public violence, robbery, vandalism, dangerous infrastructure, road hazards.</p></a>
+      <a class="card link" href="#report" data-cat="cyber"><div class="ico">💻</div><h3>Cybercrime</h3><p>Phishing, scams, fake accounts, impersonation, cyberbullying, financial fraud.</p></a>
+    </div>
+
+    <div class="notice">
+      <b>Important:</b> Mehfooz is a reporting and incident-management platform, not an emergency dispatch system. The AI only suggests; it never decides guilt or legal outcomes. This demo uses <b>synthetic organizations</b> and is not connected to any real police, university or government department.
+    </div>
   </div>
- </div>
 </section>
 
-<main class="container">
-
-<div class="notice">
- <b>Demo notice:</b> This prototype sends reports to a Supabase cloud database for this project. It does not contact police, dispatch responders, or provide emergency assistance. Do not enter real people's sensitive information.
-</div>
-
-<nav class="tabs">
- <button class="tab active" id="reportTab" onclick="showView('report')">＋ Report incident</button>
- <button class="tab" id="trackTab" onclick="showView('track')">🔎 Track report</button>
- <button class="tab" id="dashboardTab" onclick="showView('dashboard')">▦ Control room 🔒</button>
-</nav>
-
-<section id="reportView">
- <div class="layout">
-
-  <div class="panel">
-   <h2>Incident report</h2>
-   <p class="sub">Share only what you know. Fields marked optional can be left blank.</p>
-
-   <div id="successBox" class="id-result hidden">
-    <b>Report saved successfully!</b>
-    <span>Your demo report ID:</span>
-    <code id="successId"></code>
-    <p class="help">This ID is for demonstration only. No authorities have been notified.</p>
-   </div>
-
-   <form id="reportForm">
-
-    <div id="emergency" class="alert hidden">⚠ If someone is in immediate danger, call emergency services now (Pakistan: Police 15 · Rescue 1122). This demo cannot send help.</div>
-
-    <div class="field">
-     <label for="category">Incident category *</label>
-     <select id="category" required>
-      <option value="">Choose a category</option>
-      <option>Fight / physical violence</option>
-      <option>Gunfire / weapon concern</option>
-      <option>Theft / robbery</option>
-      <option>Fraud / scam</option>
-      <option>Harassment / public safety concern</option>
-      <option>Suspicious activity</option>
-      <option>Other</option>
-     </select>
+<!-- REPORT -->
+<section id="view-report" class="view hidden">
+  <div class="wrap narrow">
+    <div id="success" class="success hidden" role="status">
+      <h2>✅ Report received</h2>
+      <p>Save your private tracking reference now. <b>It is shown only once and cannot be recovered.</b></p>
+      <div class="token-row"><code id="tokenText"></code><button class="btn btn-ghost-dark" id="copyToken" type="button">Copy</button></div>
+      <p class="help" id="aiNote"></p>
+      <button class="btn btn-green" id="newReport" type="button">Submit another report</button>
     </div>
 
-    <div class="field">
-     <label for="details">What happened? *</label>
-     <textarea id="details" required maxlength="1200" placeholder="Describe what you observed, using clear and factual details."></textarea>
-     <div class="help">Avoid guesses and unnecessary personal information.</div>
-    </div>
+    <form id="reportForm" class="panel" novalidate>
+      <h2>Report an incident</h2>
+      <p class="sub">Share only what you know. Fields marked * are required.</p>
+      <div class="alert">⚠ If someone is in immediate danger, call <b>Police 15</b> or <b>Rescue 1122</b>. This site cannot send help.</div>
 
-    <div class="field">
-     <label for="location">Incident location *</label>
-     <div class="inline">
-      <input id="location" required maxlength="180" placeholder="Area, street, landmark, city">
-      <button type="button" class="secondary" id="gpsBtn" onclick="getLocation()">Use GPS</button>
-     </div>
-     <div class="help" id="gpsHelp">GPS is optional. You can type the location yourself.</div>
-    </div>
+      <div class="field"><label for="org">Who should review this? *</label><select id="org" required></select></div>
 
-    <div class="row">
-     <div class="field">
-      <label for="when">When did it happen? *</label>
-      <input id="when" type="datetime-local" required>
-     </div>
-     <div class="field">
-      <label for="urgency">Urgency</label>
-      <select id="urgency" onchange="toggleEmergency()">
-       <option>Not sure</option>
-       <option>Routine</option>
-       <option>Urgent</option>
-       <option>Immediate danger</option>
-      </select>
-     </div>
-    </div>
+      <div class="row">
+        <div class="field"><label for="category">Category *</label>
+          <select id="category" required>
+            <option value="">Choose…</option>
+            <option value="campus">Campus safety</option>
+            <option value="community">Community safety</option>
+            <option value="cyber">Cybercrime</option>
+          </select></div>
+        <div class="field"><label for="subcategory">Type *</label><select id="subcategory" required disabled><option value="">Choose a category first</option></select></div>
+      </div>
 
-    <div class="field">
-     <label for="photo">Photo evidence <span>(optional)</span></label>
-     <div class="upload">
-      <input id="photo" type="file" accept="image/*">
-      <div class="help">Image limit: 5 MB. Only upload images you can safely and lawfully share.</div>
-      <img id="preview" class="preview" alt="Selected image preview">
-     </div>
-    </div>
+      <div class="field">
+        <label for="description">What happened? * <span>(English, اردو or Roman Urdu)</span></label>
+        <textarea id="description" dir="auto" required minlength="10" maxlength="4000" placeholder="Describe what you saw or experienced. Stick to facts."></textarea>
+        <div class="help"><span id="charCount">0</span>/4000 · Avoid unnecessary personal information.</div>
+      </div>
 
-    <div class="field">
-     <label for="contact">Contact <span>(optional)</span></label>
-     <input id="contact" maxlength="80" placeholder="Phone or email, only if a reviewer may reach you">
-    </div>
-    <label class="check"><input type="checkbox" id="anon"> Report anonymously (contact is not saved)</label>
+      <div class="row">
+        <div class="field"><label for="when">When did it happen? *</label><input id="when" type="datetime-local" required></div>
+        <div class="field"><label for="urgency">How urgent does it feel?</label>
+          <select id="urgency"><option value="not_sure">Not sure</option><option value="routine">Routine</option><option value="urgent">Urgent</option><option value="immediate">Immediate danger</option></select></div>
+      </div>
 
-    <button class="primary" type="submit">Submit demo report →</button>
-    <p class="help">This is a prototype, not an official reporting channel.</p>
+      <div class="field"><label for="location">Location <span>(optional)</span></label>
+        <div class="inline"><input id="location" maxlength="300" placeholder="Area, building, landmark or website/app name"><button type="button" class="btn btn-soft" id="gpsBtn">Use GPS</button></div>
+        <div class="help" id="gpsHelp">GPS is optional.</div></div>
 
-   </form>
+      <div class="field"><label for="photo">Photo evidence <span>(optional, max 5 MB)</span></label>
+        <input id="photo" type="file" accept="image/jpeg,image/png,image/webp">
+        <img id="preview" class="preview hidden" alt="Selected image preview">
+        <div class="help">Only upload images you can safely and lawfully share.</div></div>
+
+      <label class="check"><input type="checkbox" id="anon" checked> Report anonymously (no contact details will be saved)</label>
+      <div class="field hidden" id="contactField"><label for="contact">Safe contact method <span>(optional)</span></label>
+        <input id="contact" maxlength="120" placeholder="Email or phone a reviewer may use"></div>
+
+      <button class="btn btn-green btn-block" id="submitBtn" type="submit">Submit report</button>
+      <p class="help center">AI assists reviewers. It does not decide guilt or make legal decisions.</p>
+    </form>
   </div>
-
-  <aside class="panel">
-   <h2>Demo overview</h2>
-   <p class="sub">Reports submitted to the Mehfooz demo database.</p>
-
-   <div class="stats">
-    <div class="stat"><b id="totalStat">0</b><span>Total reports</span></div>
-    <div class="stat"><b id="newStat">0</b><span>New reports</span></div>
-   </div>
-
-   <div class="safety-box">
-    <h3>Keep yourself safe</h3>
-    <ul>
-     <li>Move to a safe place first.</li>
-     <li>Never confront or follow a suspect.</li>
-     <li>Do not risk injury to collect evidence.</li>
-     <li>For immediate danger, contact local emergency services.</li>
-    </ul>
-   </div>
-
-   <div class="safety-box">
-    <h3>What happens in this demo?</h3>
-    <ul>
-     <li>A report ID is generated.</li>
-     <li>The report appears in the control room.</li>
-     <li>A reviewer can update its demo status.</li>
-    </ul>
-   </div>
-  </aside>
-
- </div>
 </section>
 
-<section id="trackView" class="hidden">
- <div class="panel" style="max-width:560px">
-  <h2>Track your report</h2>
-  <p class="sub">Enter the report ID you received after submitting.</p>
-  <div class="inline"><input id="trackId" placeholder="MHZ-XXXXXX-XXX"><button class="secondary" onclick="trackReport()">Check</button></div>
-  <div id="trackResult" style="margin-top:16px"></div>
- </div>
+<!-- TRACK -->
+<section id="view-track" class="view hidden">
+  <div class="wrap narrow">
+    <div class="panel">
+      <h2>Track your report</h2>
+      <p class="sub">Enter the private reference you received after submitting, e.g. MHZ-XXXXX-XXXXX-XXXXX-XXXXX</p>
+      <form id="trackForm" class="inline"><input id="trackToken" autocomplete="off" spellcheck="false" placeholder="MHZ-…" required><button class="btn btn-green" type="submit">Check</button></form>
+      <div id="trackResult" class="track-result"></div>
+    </div>
+  </div>
 </section>
 
-<section id="dashboardView" class="hidden">
- <div class="panel auth" id="authPanel">
-  <h2 id="authTitle">Reviewer login</h2>
-  <p class="sub" id="authSub"></p>
-  <div class="field"><label for="authUser">Username</label><input id="authUser" autocomplete="username" maxlength="30"></div>
-  <div class="field"><label for="authPass">Password</label><input id="authPass" type="password" autocomplete="current-password" maxlength="64"></div>
-  <button class="primary" id="authBtn" onclick="authSubmit()">Log in</button>
-  <p class="help">Sign in with the staff email and password created in Supabase Authentication. Only authorized staff should be added by the project owner.</p>
- </div>
- <div class="panel hidden" id="dashPanel">
+<!-- ADMIN -->
+<section id="view-admin" class="view hidden">
+  <div class="wrap">
+    <div id="loginBox" class="panel login hidden">
+      <h2>Staff login</h2>
+      <p class="sub">Authorised reviewers only. Accounts are created by the platform owner.</p>
+      <form id="loginForm">
+        <div class="field"><label for="email">Email</label><input id="email" type="email" autocomplete="username" required></div>
+        <div class="field"><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required></div>
+        <button class="btn btn-green btn-block" type="submit">Log in</button>
+      </form>
+    </div>
 
-  <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap">
-   <div>
-    <h2>Control room dashboard</h2>
-    <p class="sub">Demonstration review screen. This is not monitored by real staff.</p>
-   </div>
-   <div style="display:flex;gap:8px;flex-wrap:wrap">
-    <span class="userbar" id="userbar"></span>
-    <button class="secondary" onclick="logout()">Log out</button>
-    <button class="secondary" onclick="exportJSON()">Export JSON</button>
-    <button class="secondary" onclick="exportCSV()">Export CSV</button>
-   </div>
+    <div id="dash" class="hidden">
+      <div class="dash-head">
+        <div><h2>Review dashboard</h2><span class="help" id="who"></span></div>
+        <div class="inline"><button class="btn btn-soft" id="refresh" type="button">Refresh</button><button class="btn btn-ghost-dark" id="logout" type="button">Log out</button></div>
+      </div>
+      <div class="stats" id="stats"></div>
+      <div class="filters">
+        <input id="fSearch" placeholder="Search description, location, type…" aria-label="Search">
+        <select id="fCat" aria-label="Category"><option value="">All categories</option><option value="campus">Campus</option><option value="community">Community</option><option value="cyber">Cyber</option></select>
+        <select id="fStatus" aria-label="Status"><option value="">All statuses</option><option value="new">New</option><option value="under_review">Under review</option><option value="referred">Referred</option><option value="resolved">Resolved</option><option value="closed">Closed</option></select>
+        <select id="fUrg" aria-label="Urgency"><option value="">All urgency</option><option value="critical">Critical</option><option value="high">High</option><option value="medium">Medium</option><option value="low">Low</option></select>
+      </div>
+      <div class="dash-grid">
+        <div class="table-wrap"><table><thead><tr><th>Report</th><th>Type</th><th>AI urgency</th><th>Status</th><th>Received</th></tr></thead><tbody id="rows"></tbody></table><div id="emptyRows" class="empty hidden">No reports found.</div></div>
+        <aside id="detail" class="panel detail"><div class="empty">Select a report to review it.</div></aside>
+      </div>
+    </div>
   </div>
-
-  <div class="dashboard-stats">
-   <div class="dash-stat"><b id="dashTotal">0</b><span>Total reports</span></div>
-   <div class="dash-stat"><b id="dashNew">0</b><span>New</span></div>
-   <div class="dash-stat"><b id="dashReview">0</b><span>Reviewing</span></div>
-   <div class="dash-stat"><b id="dashResolved">0</b><span>Resolved</span></div>
-   <div class="dash-stat"><b id="dashUrgent">0</b><span>Urgent</span></div>
-  </div>
-
-  <div class="filters">
-   <div>
-    <label for="filterStatus">Status</label>
-    <select id="filterStatus" onchange="renderReports()">
-     <option value="All">All statuses</option>
-     <option>New</option>
-     <option>Reviewing</option>
-     <option>Resolved</option>
-    </select>
-   </div>
-
-   <div>
-    <label for="filterCategory">Category</label>
-    <select id="filterCategory" onchange="renderReports()">
-     <option value="All">All categories</option>
-     <option>Fight / physical violence</option>
-     <option>Gunfire / weapon concern</option>
-     <option>Theft / robbery</option>
-     <option>Fraud / scam</option>
-     <option>Harassment / public safety concern</option>
-     <option>Suspicious activity</option>
-     <option>Other</option>
-    </select>
-   </div>
-
-   <div>
-    <label for="filterUrgency">Urgency</label>
-    <select id="filterUrgency" onchange="renderReports()">
-     <option value="All">All urgency levels</option>
-     <option>Not sure</option>
-     <option>Routine</option>
-     <option>Urgent</option>
-     <option>Immediate danger</option>
-    </select>
-   </div>
-
-   <div>
-    <label for="searchReports">Search</label>
-    <input id="searchReports" placeholder="ID, location, details..." oninput="renderReports()">
-   </div>
-  </div>
-
-  <div id="reportList" class="report-list"></div>
-
-
- </div>
 </section>
-
 </main>
 
-<footer class="footer">
- Mehfooz · Early-stage concept prototype · Not an official emergency service
-</footer>
+<footer class="footer">Mehfooz · Not an emergency service · Demo uses synthetic organizations · AI suggestions require human review</footer>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-<div id="toast" class="toast" role="status"></div>
-
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>
-const SUPABASE_URL='https://bkijwayksnqazdzwnzbf.supabase.co';
-const SUPABASE_KEY='sb_publishable_8NZV4VUKaM21WQ-a4ouUQA_sIXJAZRk';
-const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-let currentSession=null;
-let reportsCache=[];
-
-const STORAGE_KEY='mehfooz_demo_reports_v1';
-let photoData='';
-
-function getReports(){
- return reportsCache;
-}
-
-async function loadReports(){
- const {data,error}=await supabaseClient
-  .from('reports')
-  .select('*')
-  .order('created_at',{ascending:false});
- if(error){toast('Could not load reports: '+error.message);return false;}
- reportsCache=data.map(row=>({
-  id:row.report_id,category:row.category,details:row.details,
-  location:row.location,when:row.incident_time,urgency:row.urgency,
-  photo:row.photo_url||'',anonymous:!!row.anonymous,contact:row.contact||'',
-  status:row.status,createdAt:row.created_at,updatedAt:row.updated_at,
-  reviewedBy:row.reviewed_by||null
- }));
- updateStats();
- renderReports();
- return true;
-}
-
-async function saveReport(report){
- const {error}=await supabaseClient.from('reports').insert({
-  report_id:report.id,category:report.category,details:report.details,
-  location:report.location,incident_time:new Date(report.when).toISOString(),
-  urgency:report.urgency,photo_url:report.photo||null,
-  anonymous:report.anonymous,contact:report.contact||null,status:'New'
- });
- if(error){toast('Could not submit report: '+error.message);return false;}
- return true;
-}
-
-async function showView(view){
- ['report','track','dashboard'].forEach(v=>{
-  document.getElementById(v+'View').classList.toggle('hidden',view!==v);
-  document.getElementById(v+'Tab').classList.toggle('active',view===v);
- });
- document.getElementById('successBox').classList.add('hidden');
- if(view==='dashboard'){
-  const {data}=await supabaseClient.auth.getSession();
-  currentSession=data.session;
-  document.getElementById('authPanel').classList.toggle('hidden',!!currentSession);
-  document.getElementById('dashPanel').classList.toggle('hidden',!currentSession);
-  if(currentSession){
-   document.getElementById('userbar').textContent='Signed in: '+currentSession.user.email;
-   await loadReports();
-  }
- }
-}
-
-function updateStats(){
- const reports=getReports();
- const count=status=>reports.filter(r=>r.status===status).length;
- document.getElementById('totalStat').textContent=reports.length;
- document.getElementById('newStat').textContent=count('New');
- document.getElementById('dashTotal').textContent=reports.length;
- document.getElementById('dashNew').textContent=count('New');
- document.getElementById('dashReview').textContent=count('Reviewing');
- document.getElementById('dashResolved').textContent=count('Resolved');
- document.getElementById('dashUrgent').textContent=reports.filter(r=>r.urgency==='Urgent'||r.urgency==='Immediate danger').length;
-}
-
-function toast(message){
- const el=document.getElementById('toast');
- el.textContent=message;
- el.style.display='block';
- clearTimeout(window.toastTimer);
- window.toastTimer=setTimeout(()=>el.style.display='none',3000);
-}
-
-function getLocation(){
- const btn=document.getElementById('gpsBtn');
- const help=document.getElementById('gpsHelp');
-
- if(!navigator.geolocation){
-  help.textContent='GPS is unavailable. Please type the location.';
-  return;
- }
-
- btn.disabled=true;
- btn.textContent='Locating...';
-
- navigator.geolocation.getCurrentPosition(pos=>{
-  document.getElementById('location').value=
-  `GPS: ${pos.coords.latitude.toFixed(5)}, ${pos.coords.longitude.toFixed(5)}`;
-
-  help.textContent='Coordinates added. You can also add a nearby landmark.';
-  btn.disabled=false;
-  btn.textContent='Use GPS';
- },()=>{
-  help.textContent='Could not access GPS. Allow location permission or type manually.';
-  btn.disabled=false;
-  btn.textContent='Use GPS';
- },{timeout:10000});
-}
-
-function compressImage(file){
- return new Promise((resolve,reject)=>{
-  const reader=new FileReader();
-
-  reader.onerror=reject;
-
-  reader.onload=()=>{
-   const img=new Image();
-
-   img.onerror=reject;
-
-   img.onload=()=>{
-    const max=1000;
-    const scale=Math.min(1,max/Math.max(img.width,img.height));
-    const canvas=document.createElement('canvas');
-
-    canvas.width=Math.round(img.width*scale);
-    canvas.height=Math.round(img.height*scale);
-
-    const ctx=canvas.getContext('2d');
-    ctx.drawImage(img,0,0,canvas.width,canvas.height);
-
-    resolve(canvas.toDataURL('image/jpeg',0.65));
-   };
-
-   img.src=reader.result;
-  };
-
-  reader.readAsDataURL(file);
- });
-}
-
-document.getElementById('photo').addEventListener('change',async e=>{
- const file=e.target.files[0];
- const preview=document.getElementById('preview');
-
- photoData='';
-
- if(!file){
-  preview.style.display='none';
-  return;
- }
-
- if(!file.type.startsWith('image/')){
-  toast('Please select a valid image.');
-  e.target.value='';
-  return;
- }
-
- if(file.size>5*1024*1024){
-  toast('Image is too large. Maximum size is 5 MB.');
-  e.target.value='';
-  return;
- }
-
- try{
-  photoData=await compressImage(file);
-  preview.src=photoData;
-  preview.style.display='block';
- }catch(err){
-  toast('Could not read the image. Try another one.');
- }
-});
-
-let lastSubmit=0;
-
-document.getElementById('reportForm').addEventListener('submit',async e=>{
- e.preventDefault();
- const submitButton=e.submitter||document.querySelector('#reportForm button[type="submit"]');
- if(submitButton.disabled)return;
- if(Date.now()-lastSubmit<15000){toast('Please wait a few seconds before sending another report.');return;}
- const when=document.getElementById('when').value;
- if(new Date(when)>new Date()){toast('Incident time cannot be in the future.');return;}
- const anon=document.getElementById('anon').checked;
- const id='MHZ-'+Date.now().toString(36).toUpperCase().slice(-6)+'-'+Math.random().toString(36).slice(2,5).toUpperCase();
- const report={
-  id,category:document.getElementById('category').value,
-  details:document.getElementById('details').value.trim(),
-  location:document.getElementById('location').value.trim(),when,
-  urgency:document.getElementById('urgency').value,photo:photoData,
-  anonymous:anon,contact:anon?'':document.getElementById('contact').value.trim()
- };
- submitButton.disabled=true;
- submitButton.textContent='Submitting...';
- const saved=await saveReport(report);
- submitButton.disabled=false;
- submitButton.textContent='Submit demo report →';
- if(!saved)return;
- lastSubmit=Date.now();
- document.getElementById('successId').textContent=id;
- document.getElementById('successBox').classList.remove('hidden');
- document.getElementById('reportForm').reset();
- photoData='';
- document.getElementById('preview').style.display='none';
- setDefaultDate();
- toggleEmergency();
- toast('Report submitted successfully.');
- window.scrollTo({top:0,behavior:'smooth'});
-});
-
-function esc(value){
- return String(value??'').replace(/[&<>"']/g,char=>({
-  '&':'&amp;',
-  '<':'&lt;',
-  '>':'&gt;',
-  '"':'&quot;',
-  "'":'&#39;'
- })[char]);
-}
-
-function formatDate(value){
- try{
-  return new Date(value).toLocaleString();
- }catch(e){
-  return value||'Not provided';
- }
-}
-
-const RANK={'Immediate danger':0,'Urgent':1,'Not sure':2,'Routine':3};
-
-function renderReports(){
- const list=document.getElementById('reportList');
- if(!list)return;
-
- const session=currentSession;
- if(!session){list.innerHTML='';return;}
-
- const status=document.getElementById('filterStatus').value;
- const category=document.getElementById('filterCategory').value;
- const urgency=document.getElementById('filterUrgency').value;
- const query=document.getElementById('searchReports').value.toLowerCase();
-
- const reports=getReports().filter(r=>{
-  const statusMatch=status==='All'||r.status===status;
-  const categoryMatch=category==='All'||r.category===category;
-  const urgencyMatch=urgency==='All'||r.urgency===urgency;
-  const searchMatch=[r.id,r.category,r.location,r.details]
-   .some(v=>String(v||'').toLowerCase().includes(query));
-
-  return statusMatch&&categoryMatch&&urgencyMatch&&searchMatch;
- }).sort((a,b)=>
-  (a.status==='Resolved')-(b.status==='Resolved')||
-  (RANK[a.urgency]??2)-(RANK[b.urgency]??2)||
-  String(b.createdAt).localeCompare(String(a.createdAt))
- );
-
- if(!reports.length){
-  list.innerHTML='<div class="empty">No reports found.<br><span class="help">Try changing the filters or submit a demo report.</span></div>';
-  return;
- }
-
- list.innerHTML=reports.map(r=>{
-  const hot=r.urgency==='Urgent'||r.urgency==='Immediate danger';
-  return `
-  <article class="report ${hot&&r.status!=='Resolved'?'urgent':''}">
-   <div class="report-head">
-    <div>
-     <h3>${esc(r.category)}</h3>
-     <div class="help">${esc(r.id)} · ${esc(formatDate(r.createdAt))}</div>
-    </div>
-    <div>${hot?`<span class="badge ${r.urgency==='Urgent'?'Urgent':'Immediate'}">${esc(r.urgency)}</span> `:''}<span class="badge ${esc(r.status)}">${esc(r.status)}</span></div>
-   </div>
-
-   <p><b>Location:</b> ${esc(r.location)}</p>
-   <p><b>Incident time:</b> ${esc(formatDate(r.when))}</p>
-   <p><b>Urgency:</b> ${esc(r.urgency)}</p>
-   <p>${esc(r.details)}</p>
-   <p><b>Reporter:</b> ${r.anonymous?'Anonymous':esc(r.contact||'No contact given')}</p>
-
-   ${r.photo?`<img src="${esc(r.photo)}" alt="Report attachment">`:''}
-   ${r.reviewedBy?`<p class="help">Last updated by ${esc(r.reviewedBy)} · ${esc(formatDate(r.updatedAt))}</p>`:''}
-
-   <div class="report-actions">
-    <label class="help" for="status-${esc(r.id)}">Update status:</label>
-    <select id="status-${esc(r.id)}" onchange="changeStatus('${esc(r.id)}',this.value)">
-     <option ${r.status==='New'?'selected':''}>New</option>
-     <option ${r.status==='Reviewing'?'selected':''}>Reviewing</option>
-     <option ${r.status==='Resolved'?'selected':''}>Resolved</option>
-    </select>
-   </div>
-  </article>`;
- }).join('');
-}
-
-async function changeStatus(id,status){
- if(!currentSession){toast('Please log in first.');return;}
- const {error}=await supabaseClient.from('reports').update({
-  status,updated_at:new Date().toISOString(),reviewed_by:currentSession.user.email
- }).eq('report_id',id);
- if(error){toast('Could not update status: '+error.message);return;}
- await loadReports();
- toast('Status updated.');
-}
-
-function downloadFile(content,type,filename){
- const blob=new Blob([content],{type});
- const url=URL.createObjectURL(blob);
- const a=document.createElement('a');
-
- a.href=url;
- a.download=filename;
- a.click();
-
- setTimeout(()=>URL.revokeObjectURL(url),1000);
-}
-
-function exportJSON(){
- const reports=getReports();
-
- if(!reports.length){
-  toast('No reports available to export.');
-  return;
- }
-
- downloadFile(
-  JSON.stringify(reports,null,2),
-  'application/json',
-  'mehfooz-reports.json'
- );
-
- toast('JSON file exported.');
-}
-
-function exportCSV(){
- const reports=getReports();
-
- if(!reports.length){
-  toast('No reports available to export.');
-  return;
- }
-
- const columns=['id','category','details','location','when','urgency','status','createdAt'];
-
- const csvCell=value=>'"'+String(value??'').replace(/"/g,'""')+'"';
-
- const rows=[
-  columns.join(','),
-  ...reports.map(r=>columns.map(key=>csvCell(r[key])).join(','))
- ];
-
- downloadFile(
-  '\uFEFF'+rows.join('\n'),
-  'text/csv;charset=utf-8',
-  'mehfooz-reports.csv'
- );
-
- toast('CSV file exported.');
-}
-
-function setDefaultDate(){
- const date=new Date();
- date.setMinutes(date.getMinutes()-date.getTimezoneOffset());
- const v=date.toISOString().slice(0,16);
- const w=document.getElementById('when');
- w.value=v;
-}
-
-function toggleEmergency(){
- document.getElementById('emergency').classList.toggle('hidden',document.getElementById('urgency').value!=='Immediate danger');
-}
-
-function trackReport(){
- const box=document.getElementById('trackResult');
- box.innerHTML='<div class="empty">Public report tracking is not enabled yet. Your report ID is shown after submission. Authorized staff can view and update submitted reports after login.</div>';
-}
-
-// ---- Supabase staff authentication ----
-async function authSubmit(){
- const email=document.getElementById('authUser').value.trim();
- const password=document.getElementById('authPass').value;
- if(!email||!password){toast('Enter your staff email and password.');return;}
- const button=document.getElementById('authBtn');
- button.disabled=true;
- button.textContent='Signing in...';
- const {data,error}=await supabaseClient.auth.signInWithPassword({email,password});
- button.disabled=false;
- button.textContent='Log in';
- if(error){toast('Login failed: '+error.message);return;}
- currentSession=data.session;
- document.getElementById('authPass').value='';
- toast('Welcome to Mehfooz Control Room.');
- await showView('dashboard');
-}
-
-function setupAuthUI(){
- document.getElementById('authTitle').textContent='Staff login';
- document.getElementById('authSub').textContent='Sign in with your authorized Mehfooz staff account.';
- document.getElementById('authBtn').textContent='Log in';
- document.querySelector('label[for="authUser"]').textContent='Email address';
- document.getElementById('authUser').type='email';
- document.getElementById('authUser').autocomplete='username';
-}
-
-async function logout(){
- await supabaseClient.auth.signOut();
- currentSession=null;
- reportsCache=[];
- document.getElementById('reportList').innerHTML='';
- toast('Logged out.');
- await showView('dashboard');
-}
-
-document.getElementById('authPass').addEventListener('keydown',e=>{if(e.key==='Enter')authSubmit();});
-
-setDefaultDate();
-updateStats();
-setupAuthUI();
-supabaseClient.auth.getSession().then(({data})=>{currentSession=data.session;});
-supabaseClient.auth.onAuthStateChange((_event,session)=>{currentSession=session;});
-</script>
-
+<script type="module" src="/src/js/app.js"></script>
 </body>
 </html>
